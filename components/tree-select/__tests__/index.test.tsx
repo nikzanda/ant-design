@@ -151,6 +151,19 @@ describe('TreeSelect', () => {
     errSpy.mockRestore();
   });
 
+  it('legacy popupStyle', () => {
+    resetWarned();
+
+    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const { container } = render(<TreeSelect popupStyle={{ padding: 10 }} open />);
+    expect(errSpy).toHaveBeenCalledWith(
+      'Warning: [antd: TreeSelect] `popupStyle` is deprecated. Please use `styles.popup.root` instead.',
+    );
+    expect(container.querySelector('.ant-select-dropdown')).toHaveStyle({ padding: '10px' });
+
+    errSpy.mockRestore();
+  });
+
   // https://github.com/ant-design/ant-design/issues/59736
   it('should merge styles.popup.root with popupStyle, which overrides dropdownStyle', () => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});

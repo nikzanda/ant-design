@@ -69,7 +69,7 @@ export interface TimePickerLocale {
 export interface TimeRangePickerProps extends Omit<RangePickerTimeProps<Dayjs>, 'picker'> {
   /** @deprecated Please use `classNames.popup` instead */
   popupClassName?: string;
-  /** @deprecated Please use `styles.popup` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   popupStyle?: React.CSSProperties;
 }
 
@@ -83,7 +83,7 @@ export interface TimePickerProps
   status?: InputStatus;
   /** @deprecated Please use `classNames.popup` instead */
   popupClassName?: string;
-  /** @deprecated Please use `styles.popup` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   popupStyle?: React.CSSProperties;
   rootClassName?: string;
 
@@ -108,6 +108,7 @@ const TimePicker = React.forwardRef<PickerRef, TimePickerProps>((props, ref) => 
     const warning = devUseWarning('TimePicker');
 
     warning.deprecated(!addon, 'addon', 'renderExtraFooter');
+    warning.deprecated(!('popupStyle' in props), 'popupStyle', 'styles.popup.root');
   }
 
   const [mergedVariant] = useVariant('timePicker', variant, bordered);

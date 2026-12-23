@@ -67,6 +67,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | ~~dropdownRender~~ | Customize dropdown content, use `popupRender` instead | (menus: ReactElement) => ReactNode | - | 4.4.0 | - |
 | popupRender | Customize dropdown content | (menus: ReactElement) => ReactNode | - |  | - |
 | ~~dropdownStyle~~ | The style of dropdown menu, use `styles.popup.root` instead | CSSProperties | - |  | - |
+| ~~popupStyle~~ | The style of dropdown menu, use `styles.popup.root` instead | CSSProperties | - |  | - |
 | expandIcon | Customize the current item expand icon | ReactNode | - | 4.4.0 | 6.3.0 |
 | expandTrigger | expand current item when click or hover, one of `click` `hover` | string | `click` |  | - |
 | fieldNames | Custom field name for label and value and children | object | { label: `label`, value: `value`, children: `children` } |  | - |

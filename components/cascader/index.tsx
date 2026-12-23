@@ -173,8 +173,10 @@ export interface CascaderProps<
   popupClassName?: string;
   /** @deprecated Please use `classNames.popup.root` instead */
   dropdownClassName?: string;
-  /** @deprecated Please use `styles.popup.root` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   dropdownStyle?: React.CSSProperties;
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
+  popupStyle?: React.CSSProperties;
   /** @deprecated Please use `popupRender` instead */
   dropdownRender?: (menu: React.ReactElement) => React.ReactNode;
   popupRender?: (menu: React.ReactElement) => React.ReactNode;
@@ -290,6 +292,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     const deprecatedProps = {
       dropdownClassName: 'classNames.popup.root',
       dropdownStyle: 'styles.popup.root',
+      popupStyle: 'styles.popup.root',
       dropdownRender: 'popupRender',
       dropdownMenuColumnStyle: 'styles.popup.listItem',
       popupMenuColumnStyle: 'styles.popup.listItem',

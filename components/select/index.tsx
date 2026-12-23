@@ -153,8 +153,10 @@ export interface SelectProps<
   popupClassName?: string;
   /** @deprecated Please use `classNames.popup.root` instead */
   dropdownClassName?: string;
-  /** @deprecated Please use `styles.popup` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   dropdownStyle?: React.CSSProperties;
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
+  popupStyle?: React.CSSProperties;
   /** @deprecated Please use `popupRender` instead */
   dropdownRender?: SelectProps['popupRender'];
   /** @deprecated Please use `onOpenChange` instead */
@@ -431,6 +433,7 @@ const InternalSelect = <
     const deprecatedProps = {
       dropdownMatchSelectWidth: 'popupMatchSelectWidth',
       dropdownStyle: 'styles.popup.root',
+      popupStyle: 'styles.popup.root',
       dropdownClassName: 'classNames.popup.root',
       popupClassName: 'classNames.popup.root',
       dropdownRender: 'popupRender',

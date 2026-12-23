@@ -293,6 +293,17 @@ describe('Select', () => {
       errSpy.mockRestore();
     });
 
+    it('legacy popupStyle', () => {
+      resetWarned();
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = render(<Select popupStyle={{ padding: 10 }} open />);
+      expect(errSpy).toHaveBeenCalledWith(
+        'Warning: [antd: Select] `popupStyle` is deprecated. Please use `styles.popup.root` instead.',
+      );
+      expect(container.querySelector('.ant-select-dropdown')).toHaveStyle({ padding: '10px' });
+      errSpy.mockRestore();
+    });
+
     it('legacy dropdownRender', () => {
       resetWarned();
       const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});

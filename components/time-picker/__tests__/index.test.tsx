@@ -41,6 +41,18 @@ describe('TimePicker', () => {
     );
   });
 
+  it.each([
+    ['TimePicker', TimePicker],
+    ['TimePicker.RangePicker', TimePicker.RangePicker],
+  ] as const)('legacy popupStyle of %s', (name, Picker) => {
+    resetWarned();
+    const { container } = render(<Picker popupStyle={{ padding: 10 }} open />);
+    expect(errorSpy).toHaveBeenCalledWith(
+      `Warning: [antd: ${name}] \`popupStyle\` is deprecated. Please use \`styles.popup.root\` instead.`,
+    );
+    expect(container.querySelector('.ant-picker-dropdown')).toHaveStyle({ padding: '10px' });
+  });
+
   it('should support suffix prop', () => {
     const { container } = render(<TimePicker suffix="suffix" />);
     expect(container.querySelector('.ant-picker-suffix')).toHaveTextContent('suffix');

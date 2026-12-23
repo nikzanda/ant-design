@@ -136,8 +136,10 @@ export interface TreeSelectProps<ValueType = any, OptionType extends DataNode = 
   /** @deprecated Please use `popupRender` instead */
   dropdownRender?: (menu: React.ReactElement) => React.ReactNode;
   popupRender?: (menu: React.ReactElement) => React.ReactNode;
-  /** @deprecated Please use `styles.popup.root` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   dropdownStyle?: React.CSSProperties;
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
+  popupStyle?: React.CSSProperties;
   /** @deprecated Please use `onOpenChange` instead */
   onDropdownVisibleChange?: (visible: boolean) => void;
   onOpenChange?: (open: boolean) => void;
@@ -244,6 +246,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     const deprecatedProps = {
       dropdownMatchSelectWidth: 'popupMatchSelectWidth',
       dropdownStyle: 'styles.popup.root',
+      popupStyle: 'styles.popup.root',
       dropdownClassName: 'classNames.popup.root',
       popupClassName: 'classNames.popup.root',
       dropdownRender: 'popupRender',

@@ -182,20 +182,45 @@ describe('AutoComplete', () => {
     errSpy.mockRestore();
   });
 
-  it('deprecated dropdownStyle', () => {
+  it.each(['dropdownStyle', 'popupStyle'])('deprecated %s', (prop) => {
     resetWarned();
 
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(
+    const { container } = render(
       <AutoComplete
-        dropdownStyle={{ color: 'rgb(255, 0, 0)' }}
+        {...{ [prop]: { color: 'rgb(255, 0, 0)', zIndex: 1500 } }}
         open
         options={[{ label: 'little', value: 'little' }]}
       />,
     );
     expect(errSpy).toHaveBeenCalledWith(
-      'Warning: [antd: AutoComplete] `dropdownStyle` is deprecated. Please use `styles.popup.root` instead.',
+      `Warning: [antd: AutoComplete] \`${prop}\` is deprecated. Please use \`styles.popup.root\` instead.`,
     );
+    // Select should not warn again under its own name
+    expect(errSpy).not.toHaveBeenCalledWith(expect.stringContaining('[antd: Select]'));
+    expect(container.querySelector('.ant-select-dropdown')).toHaveStyle({
+      color: 'rgb(255, 0, 0)',
+      zIndex: 1500,
+    });
+
+    errSpy.mockRestore();
+  });
+
+  it('should merge styles.popup.root with the deprecated popup styles as Select does', () => {
+    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const { container } = render(
+      <AutoComplete
+        styles={{ popup: { root: { color: 'rgb(0, 0, 255)', padding: 10, zIndex: 1000 } } }}
+        dropdownStyle={{ color: 'rgb(255, 0, 0)', zIndex: 1500 }}
+        open
+        options={[{ label: 'little', value: 'little' }]}
+      />,
+    );
+    expect(container.querySelector('.ant-select-dropdown')).toHaveStyle({
+      color: 'rgb(255, 0, 0)',
+      padding: '10px',
+      zIndex: 1000,
+    });
 
     errSpy.mockRestore();
   });

@@ -316,7 +316,7 @@ pnpm add @ant-design/icons@6
 - `TimePicker`
   - `addon` 弃用，变为 `renderExtraFooter`。
   - `popupClassName` 弃用，变为 `classNames.popup`。
-  - `popupStyle` 弃用，变为 `styles.popup`。
+  - `popupStyle` 弃用，变为 `styles.popup.root`。
 
 - `Timeline`
   - `Timeline.Item` 弃用，变为 `items`。

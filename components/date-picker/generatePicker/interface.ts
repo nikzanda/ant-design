@@ -127,7 +127,7 @@ export type InjectDefaultProps<Props> = Omit<
   popupClassName?: string;
   rootClassName?: string;
   /**
-   * @deprecated please use `styles.popup.root` instead
+   * @deprecated Will be removed in v7. Please use `styles.popup.root` instead.
    */
   popupStyle?: React.CSSProperties;
   classNames?: DatePickerSemanticAllType<Props>['classNamesAndFn'];

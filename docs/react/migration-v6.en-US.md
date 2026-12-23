@@ -318,7 +318,7 @@ If you encounter build errors during the upgrade, please verify that your `@ant-
 - `TimePicker`
   - `addon` is deprecated and replaced by `renderExtraFooter`.
   - `popupClassName` is deprecated and replaced by `classNames.popup`.
-  - `popupStyle` is deprecated and replaced by `styles.popup`.
+  - `popupStyle` is deprecated and replaced by `styles.popup.root`.
 
 - `Timeline`
   - `Timeline.Item` is deprecated and replaced by `items`.

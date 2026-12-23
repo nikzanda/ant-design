@@ -85,8 +85,10 @@ export interface AutoCompleteProps<
   /** @deprecated Please use `popupRender` instead */
   dropdownRender?: (menu: React.ReactElement) => React.ReactNode;
   popupRender?: (menu: React.ReactElement) => React.ReactNode;
-  /** @deprecated Please use `styles.popup.root` instead */
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
   dropdownStyle?: React.CSSProperties;
+  /** @deprecated Will be removed in v7. Please use `styles.popup.root` instead. */
+  popupStyle?: React.CSSProperties;
   /** @deprecated Please use `onOpenChange` instead */
   onDropdownVisibleChange?: (visible: boolean) => void;
   onOpenChange?: (open: boolean) => void;
@@ -115,6 +117,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     children,
     dataSource,
     rootClassName,
+    popupStyle,
     dropdownStyle,
     dropdownRender,
     popupRender,
@@ -193,6 +196,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     const deprecatedProps = {
       dropdownMatchSelectWidth: 'popupMatchSelectWidth',
       dropdownStyle: 'styles.popup.root',
+      popupStyle: 'styles.popup.root',
       dropdownClassName: 'classNames.popup.root',
       popupClassName: 'classNames.popup.root',
       dropdownRender: 'popupRender',
@@ -251,6 +255,8 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     [prefixCls, className, rootClassName, mergedClassNames, popupClassName, dropdownClassName],
   );
 
+  const legacyPopupStyle = popupStyle ?? dropdownStyle;
+
   const finalStyles = React.useMemo(
     () => ({
       root: { ...mergedStyles.root, ...style },
@@ -260,12 +266,17 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       content: mergedStyles.content,
       clear: mergedStyles.clear,
       popup: {
-        root: { ...dropdownStyle, ...mergedStyles.popup.root },
+        // Same precedence as Select: semantic styles only take priority for `zIndex`
+        root: {
+          ...legacyPopupStyle,
+          ...mergedStyles.popup.root,
+          ...omit(legacyPopupStyle ?? {}, ['zIndex']),
+        },
         list: mergedStyles.popup.list,
         listItem: mergedStyles.popup.listItem,
       },
     }),
-    [mergedStyles, style, dropdownStyle],
+    [mergedStyles, style, legacyPopupStyle],
   );
 
   const mergedSuffix = suffix !== undefined ? suffix : (suffixIcon ?? null);
@@ -277,6 +288,8 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
         'dataSource',
         'dropdownClassName',
         'popupClassName',
+        'dropdownStyle',
+        'popupStyle',
         'onDropdownVisibleChange',
         'onOpenChange',
         'suffixIcon',

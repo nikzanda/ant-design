@@ -72,7 +72,7 @@ dayjs.extend(customParseFormat);
 | placeholder | Display when there's no value | string \| \[string, string] | `Select a time` |  | - |
 | placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft |  | - |
 | ~~popupClassName~~ | The className of panel, please use `classNames.popup` instead | string | - |  | - |
-| ~~popupStyle~~ | The style of panel, please use `styles.popup` instead | CSSProperties | - |  | - |
+| ~~popupStyle~~ | The style of panel, please use `styles.popup.root` instead | CSSProperties | - |  | - |
 | prefix | The custom prefix | ReactNode | - | 5.22.0 | - |
 | previewValue | When the user selects the time hover option, the value of the input field undergoes a temporary change | false \| hover | hover | 6.0.0 | - |
 | renderExtraFooter | Called from time picker panel to render some addon to its bottom | () => ReactNode | - |  | - |

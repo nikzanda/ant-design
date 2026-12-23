@@ -636,6 +636,9 @@ describe('Cascader', () => {
       const { container } = render(
         <Cascader dropdownStyle={{ padding: 5 }} popupStyle={{ padding: 10 }} open />,
       );
+      expect(errSpy).toHaveBeenCalledWith(
+        'Warning: [antd: Cascader] `popupStyle` is deprecated. Please use `styles.popup.root` instead.',
+      );
       expect(container.querySelector<HTMLElement>('.ant-select-dropdown')).toHaveStyle({
         padding: '10px',
       });
