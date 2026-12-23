@@ -238,6 +238,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     onPopupVisibleChange,
     dropdownMenuColumnStyle,
     popupRender,
+    popupStyle,
     dropdownStyle,
     popupMenuColumnStyle,
     onOpenChange,
@@ -440,7 +441,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
   );
 
   // =================== Dropdown ====================
-  const mergedPopupStyle = { ...mergedStyles.popup.root, ...dropdownStyle };
+  const mergedPopupStyle = { ...mergedStyles.popup.root, ...(popupStyle ?? dropdownStyle) };
 
   // ============================ zIndex ============================
   const [zIndex] = useZIndex('SelectLike', mergedPopupStyle?.zIndex as number);

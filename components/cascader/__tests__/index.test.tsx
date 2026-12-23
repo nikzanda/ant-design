@@ -628,6 +628,21 @@ describe('Cascader', () => {
       errSpy.mockRestore();
     });
 
+    it('legacy popupStyle', () => {
+      resetWarned();
+
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      const { container } = render(
+        <Cascader dropdownStyle={{ padding: 5 }} popupStyle={{ padding: 10 }} open />,
+      );
+      expect(container.querySelector<HTMLElement>('.ant-select-dropdown')).toHaveStyle({
+        padding: '10px',
+      });
+
+      errSpy.mockRestore();
+    });
+
     it('legacy dropdownRender', () => {
       resetWarned();
 
